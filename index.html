@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Spread</title>
+<meta name="description" content="A free, visual dictionary of banking and finance for learners. Every term has a plain definition, a worked example and an interactive picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#/" aria-label="The Spread, home"><svg class="brand-mark" viewBox="0 0 160 160" aria-hidden="true"><line x1="40" y1="88" x2="40" y2="152" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><rect x="24" y="98" width="32" height="42" rx="5" fill="currentColor"/><line x1="112" y1="4" x2="112" y2="18" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><line x1="112" y1="82" x2="112" y2="96" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><rect x="100" y="22" width="24" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="8"/></svg>The Spread <span class="tag">draft</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/chapters" data-nav="chapters">Chapters</a>
+      <a href="#/dictionary" data-nav="dictionary">Dictionary</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <div class="search" role="search">
+      <label class="sr" for="q">Search the library</label>
+      <input id="q" type="search" placeholder="Search terms" autocomplete="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-controls="q-results" aria-expanded="false">
+      <kbd class="search-key" aria-hidden="true">/</kbd>
+      <div id="q-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="wrap" tabindex="-1"></main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p>Educational material only, not investment advice. Examples use invented companies and numbers.</p>
+    <p class="mono"><a href="#/kit">Widget kit</a> · <a href="#/about">About</a> · Draft, not published</p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<!-- Content (plain data files) -->
+<script src="data/chapters.js"></script>
+<script src="data/terms.js"></script>
+<script src="data/terms/01-money-and-time.js"></script>
+<script src="data/terms/02-reading-a-company.js"></script>
+<script src="data/terms/03-valuing-a-company.js"></script>
+<script src="data/terms/04-risk-and-numbers.js"></script>
+<script src="data/terms/05-interest-rates.js"></script>
+<script src="data/terms/06-bonds-and-credit.js"></script>
+<script src="data/terms/07-equities.js"></script>
+<script src="data/terms/08-derivatives.js"></script>
+<script src="data/terms/09-fx-and-commodities.js"></script>
+<script src="data/terms/10-how-a-bank-works.js"></script>
+<script src="data/terms/11-loans-and-lending.js"></script>
+<script src="data/terms/11b-facilities.js"></script>
+<script src="data/terms/12-advisory-and-capital-markets.js"></script>
+<script src="data/terms/13-structured-and-asset-finance.js"></script>
+<script src="data/terms/13b-structured-finance-deep.js"></script>
+<script src="data/terms/22-transportation-finance.js"></script>
+<script src="data/terms/14-private-markets.js"></script>
+<script src="data/terms/15-trading-and-plumbing.js"></script>
+<script src="data/terms/16-deals-and-documents.js"></script>
+<script src="data/terms/17-risk-management.js"></script>
+<script src="data/terms/18-regulation.js"></script>
+<script src="data/terms/19-economy-and-macro.js"></script>
+<script src="data/terms/20-who-does-what.js"></script>
+<script src="data/terms/20b-roles.js"></script>
+<script src="data/terms/21-case-files.js"></script>
+<script src="data/maths.js"></script>
+<script src="data/depth.js"></script>
+<script src="data/depth2.js"></script>
+<!-- Building blocks, then the pictures and explainers that use them -->
+<script src="assets/js/kit.js"></script>
+<script src="data/visuals.js"></script>
+<script src="data/explainers.js"></script>
+<!-- Pages, search and tooltips -->
+<script src="assets/js/site.js"></script>
+</body>
+</html>
