@@ -123,7 +123,7 @@ LIB.terms.push(
   {
     id: 'facility-agent',
     term: 'Facility agent',
-    aliases: ['facility agent', 'agent', 'agent bank', 'administrative agent', 'security agent', 'majority lenders', 'required lenders'],
+    aliases: ['facility agent', 'agent', 'agent bank', 'administrative agent', 'security agent'],
     chapter: 'loans-and-lending',
     level: 'Beginner',
     short: 'The bank that administers a syndicated loan for all the lenders: it collects and passes on payments, sends notices and coordinates votes.',
@@ -237,7 +237,7 @@ LIB.terms.push(
   {
     id: 'covenant',
     term: 'Covenant',
-    aliases: ['covenant', 'covenants', 'financial covenant', 'maintenance covenant', 'incurrence covenant', 'covenant-lite', 'cov-lite', 'headroom', 'waiver', 'covenant breach', 'event of default'],
+    aliases: ['covenant', 'covenants', 'financial covenant', 'maintenance covenant', 'incurrence covenant', 'covenant breach'],
     chapter: 'loans-and-lending',
     level: 'Beginner',
     short: 'A promise a borrower makes in a loan or bond agreement: things it must do, things it must not do, or financial tests it must pass.',
@@ -270,14 +270,14 @@ LIB.terms.push(
       title: 'Maintenance vs incurrence',
       text: 'A maintenance covenant must be passed every test date, so a bad quarter alone can trigger a breach. An incurrence covenant is only checked when the borrower takes an action, like raising new debt, so a falling EBITDA by itself is not a breach.',
     },
-    deeper: 'Definitions matter as much as the numbers: what counts as EBITDA (which add-backs are allowed), what counts as debt, and whether the company can fix a breach by injecting equity (an "equity cure"). Lenders also rely on a **negative pledge**: a promise not to give other lenders security over the company\'s assets.',
-    related: ['leverage-ratio', 'term-loan', 'facility-agent', 'restructuring'],
+    deeper: 'Definitions matter as much as the numbers: what counts as EBITDA (which add-backs are allowed), what counts as debt, and whether the company can fix a breach by injecting equity (an "equity cure"). Lenders also rely on a **negative pledge**: a promise not to give other lenders security over the company\'s assets.\n\nThe full toolkit, one page each: [[covenant-headroom|headroom and step-downs]], [[interest-cover-covenant|interest cover]], [[ltv-covenant|value maintenance]], [[minimum-liquidity-covenant|minimum liquidity]], [[negative-pledge|negative pledge]], [[debt-baskets|debt baskets]], [[restricted-payments|restricted payments]], [[cash-sweep|cash sweeps]], [[change-of-control|change of control]], [[event-of-default|events of default]], [[equity-cure|equity cures]] and [[covenant-lite|covenant-lite]].',
+    related: ['covenant-headroom', 'interest-cover-covenant', 'ltv-covenant', 'negative-pledge', 'debt-baskets', 'restricted-payments', 'equity-cure', 'event-of-default', 'covenant-lite', 'leverage-ratio'],
   },
 
   {
     id: 'security-collateral',
     term: 'Security (collateral)',
-    aliases: ['security', 'collateral', 'secured', 'unsecured', 'secured loan', 'pledge', 'lien', 'mortgage', 'negative pledge', 'guarantee', 'guarantor'],
+    aliases: ['security', 'collateral', 'secured', 'unsecured', 'secured loan', 'pledge', 'lien', 'mortgage', 'guarantor'],
     chapter: 'loans-and-lending',
     level: 'Beginner',
     short: 'Assets a borrower pledges to a lender, which the lender can take and sell if the borrower doesn\'t repay.',

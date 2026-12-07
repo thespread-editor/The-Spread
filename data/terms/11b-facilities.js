@@ -65,7 +65,7 @@ LIB.terms.push(
   {
     id: 'asset-based-lending',
     term: 'Asset-based lending (ABL)',
-    aliases: ['asset-based lending', 'ABL', 'asset-based loan', 'borrowing base facility', 'cash dominion', 'fixed charge coverage ratio', 'FCCR', 'NOLV', 'field exam'],
+    aliases: ['asset-based lending', 'ABL', 'asset-based loan', 'borrowing base facility', 'fixed charge coverage ratio', 'FCCR', 'NOLV', 'field exam'],
     chapter: 'loans-and-lending',
     level: 'Intermediate',
     short: 'A revolving loan whose size moves with the value of the borrower\'s receivables and inventory, rather than being based on its earnings.',

@@ -449,7 +449,7 @@
     {
       id: 'isda',
       term: 'ISDA Master Agreement',
-      aliases: ['ISDA', 'ISDA Master Agreement', 'master agreement', 'schedule', 'confirmation', 'events of default', 'termination event'],
+      aliases: ['ISDA', 'ISDA Master Agreement', 'master agreement', 'schedule', 'confirmation', 'termination event'],
       chapter: 'derivatives',
       level: 'Intermediate',
       short: 'The standard legal contract under which most over-the-counter derivatives are traded. Two parties sign it once, and every later trade between them falls under it.',

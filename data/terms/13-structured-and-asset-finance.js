@@ -185,7 +185,7 @@ LIB.terms.push(
   {
     id: 'trigger',
     term: 'Trigger (performance trigger)',
-    aliases: ['trigger', 'triggers', 'performance trigger', 'early amortisation', 'rapid amortisation', 'cash trap', 'cash sweep'],
+    aliases: ['trigger', 'triggers', 'performance trigger', 'early amortisation', 'rapid amortisation'],
     chapter: 'structured-and-asset-finance',
     level: 'Intermediate',
     short: 'A pre-set test in a structured deal that, if failed, changes how cash is paid, usually redirecting money to repay the senior investors faster.',
@@ -537,7 +537,7 @@ LIB.terms.push(
   {
     id: 'dscr',
     term: 'DSCR (debt service coverage ratio)',
-    aliases: ['DSCR', 'debt service coverage ratio', 'debt service cover ratio', 'CFADS', 'cash flow available for debt service', 'debt service', 'lock-up', 'sculpting'],
+    aliases: ['DSCR', 'debt service coverage ratio', 'debt service cover ratio', 'CFADS', 'cash flow available for debt service', 'debt service', 'sculpting'],
     chapter: 'structured-and-asset-finance',
     level: 'Beginner',
     short: 'Cash available to pay debt in a period, divided by the debt payments (interest plus principal) due. 1.30x means $1.30 of cash for every $1 owed.',
@@ -685,7 +685,7 @@ LIB.terms.push(
   {
     id: 'credit-enhancement',
     term: 'Credit enhancement',
-    aliases: ['credit enhancement', 'CE', 'subordination', 'reserve account', 'reserve fund', 'financial guarantee', 'wrap'],
+    aliases: ['credit enhancement', 'CE', 'subordination', 'reserve fund', 'financial guarantee', 'wrap'],
     chapter: 'structured-and-asset-finance',
     level: 'Intermediate',
     short: 'The features of a structured deal that protect investors from losses: subordination, overcollateralisation, reserve accounts, excess spread and sometimes third-party guarantees.',

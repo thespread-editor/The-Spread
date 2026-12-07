@@ -371,7 +371,7 @@ LIB.terms.push(
   {
     id: 'signing-and-closing',
     term: 'Signing and closing',
-    aliases: ['signing', 'closing', 'signing and closing', 'completion', 'closing date', 'financial close', 'MAC', 'material adverse change', 'locked box', 'completion accounts'],
+    aliases: ['signing', 'closing', 'signing and closing', 'completion', 'closing date', 'financial close', 'locked box', 'completion accounts'],
     chapter: 'deals-and-documents',
     level: 'Beginner',
     short: 'Signing is when the parties sign the binding agreement; closing (or completion) is when the deal actually happens: money is paid and ownership or funds change hands.',
