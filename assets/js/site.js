@@ -13,6 +13,8 @@
   L.chapters.forEach((c) => (CH[c.id] = c));
   L.explainers.forEach((e) => (EX[e.id] = e));
   L.parts.forEach((p) => (PART[p.id] = p));
+  const B = L.builder || { needs: [], blueprints: [], risks: [] }, BP = {};
+  B.blueprints.forEach((b) => (BP[b.id] = b));
 
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9%$€ ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -65,12 +67,13 @@
 
   pages.home = () => {
     const start = ['time-machine', 'run-a-securitisation'].filter((id) => EX[id]).map((id) => explainerCard(EX[id]))
-      .concat(['present-value', 'aircraft-abs'].filter((id) => TERM[id]).map((id) => termCard(TERM[id]))).join('');
+      .concat(['present-value', 'aircraft-abs'].filter((id) => TERM[id]).map((id) => termCard(TERM[id]))).join('') +
+      `<a class="card" href="#/builder"><span class="k">Tool · Deal builder</span><b>Build a financing</b><p>Pick what needs financing or an instrument: see the process, the sizing, the risks and the protections to propose.</p><span class="foot ready">Open →</span></a>`;
     const types = [
       ['Term card', 'One term: definition, worked example, small interactive picture.'],
       ['Explainer', 'One big concept, with a model you can move.'],
       ['Journey', 'A process step by step: who does what, which documents.'],
-      ['Tool', 'A calculator or simulator on its own page.'],
+      ['Tool', 'A calculator or simulator on its own page, like the deal builder.'],
       ['Compare', '"X vs Y", side by side.'],
       ['Map', 'One clickable picture of a whole area.'],
     ];
@@ -126,7 +129,7 @@
     const usedIn = L.explainers.filter((e) => (e.terms || []).includes(id));
     const also = (t.aliases || []).filter((a) => norm(a) !== norm(t.term) && !norm(t.term).includes(norm(a)));
     const ex = t.example || {};
-    const D = Object.assign({}, L.depth && L.depth[id], ...['uses', 'lender', 'covenants', 'protections', 'investors', 'daily', 'works'].filter((k) => t[k]).map((k) => ({ [k]: t[k] })));
+    const D = Object.assign({}, L.depth && L.depth[id], ...['uses', 'lender', 'covenants', 'protections', 'propose', 'investors', 'daily', 'works'].filter((k) => t[k]).map((k) => ({ [k]: t[k] })));
     const spec = t.visual && typeof t.visual === 'object' ? t.visual : null;
     const hasVisual = !!spec || !!L.visuals[t.visual || t.id];
     const vizLabel = spec ? ({ flow: 'Step by step', compare: 'Side by side', timeline: 'Timeline', waterfall: 'Try it: who gets paid' }[spec.kind] || 'Try it') : 'Try it';
@@ -147,6 +150,7 @@
           </section>
           ${mathsHtml(t)}
           ${lenderHtml(D)}
+          ${proposeHtml(D)}
           ${investorHtml(D)}
           ${dailyHtml(D)}
           ${t.hear && t.hear.length ? `<section class="section"><h2>How you'll hear it</h2>${t.hear.map((q) => `<p class="quote">${inline(q)}</p>`).join('')}</section>` : ''}
@@ -172,6 +176,9 @@
      uses: [text]; lender: [text]; covenants: [[name, what it tests, typical level]]; protections: [[name, how it works]];
      investors: { who, lookFor: [text], show: [text] }; daily: [text]; works: [text] */
   const list = (items) => `<ul>${items.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`;
+  /* A table that turns into labelled cards on phones: heads = column titles, rows = arrays of cell HTML (first cell shown bold) */
+  const stackTable = (heads, rows) => `<div class="tbl-wrap"><table class="tbl stack"><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` +
+    rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${esc(heads[i])}">${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('') + `</tbody></table></div>`;
   function usesHtml(D) {
     return D.uses && D.uses.length ? `<section class="section"><h2>Why it's used</h2><div class="prose">${list(D.uses)}</div></section>` : '';
   }
@@ -179,11 +186,18 @@
     if (!D.lender && !D.covenants && !D.protections) return '';
     let h = `<section class="section lens"><h2>The lender's view</h2>`;
     if (D.lender) h += `<h3>What lenders look for</h3><div class="prose">${list(D.lender)}</div>`;
-    if (D.covenants) h += `<h3>Typical covenants</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Covenant</th><th>What it tests</th><th>Typical level</th></tr></thead><tbody>` +
-      D.covenants.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${inline(r[1])}</td><td>${inline(r[2] || '')}</td></tr>`).join('') + `</tbody></table></div><p class="note">Typical levels are illustrative; every deal is negotiated.</p>`;
-    if (D.protections) h += `<h3>Typical protections</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Protection</th><th>How it works</th></tr></thead><tbody>` +
-      D.protections.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${inline(r[1])}</td></tr>`).join('') + `</tbody></table></div>`;
+    if (D.covenants) h += `<h3>Typical covenants</h3>` + stackTable(['Covenant', 'What it tests', 'Typical level'], D.covenants.map((r) => [esc(r[0]), inline(r[1]), inline(r[2] || '')])) + `<p class="note">Typical levels are illustrative; every deal is negotiated.</p>`;
+    if (D.protections) h += `<h3>Typical protections</h3>` + stackTable(['Protection', 'How it works'], D.protections.map((r) => [esc(r[0]), inline(r[1])]));
     return h + `</section>`;
+  }
+  /* propose: { when: text, pushback: [[what the borrower asks for, a typical answer]] } */
+  function proposeHtml(D) {
+    const P = D.propose;
+    if (!P) return '';
+    return `<section class="section lens"><h2>Proposing it</h2>` +
+      (P.when ? `<h3>When a banker proposes it</h3><div class="prose"><p>${inline(P.when)}</p></div>` : '') +
+      (P.pushback ? `<h3>What the borrower will push back on</h3>` + stackTable(['The borrower asks for', 'A typical answer'], P.pushback.map((r) => [inline(r[0]), inline(r[1])])) + `<p class="note">Typical market positions, simplified; every deal is negotiated.</p>` : '') +
+      `</section>`;
   }
   function investorHtml(D) {
     const I = D.investors;
@@ -438,6 +452,69 @@
     },
   });
 
+  /* ---------- Deal builder: needs, blueprints and the protection finder (data/builder.js) ---------- */
+  function blueprintCard(b, why) {
+    return `<a class="card" href="#/builder/${b.id}"><span class="k">Blueprint · ${esc(b.family)}</span><b>${esc(b.name)}</b><p>${inline(why || b.short)}</p><span class="foot ready">Open the blueprint →</span></a>`;
+  }
+  function optionCard(id, why) {
+    if (BP[id]) return blueprintCard(BP[id], why);
+    const t = TERM[id];
+    return t ? `<a class="card" href="#/term/${t.id}"><span class="k">Term · ${esc(CH[t.chapter].title)}</span><b>${esc(t.term)}</b><p>${inline(why || t.short)}</p><span class="foot ready">Read the term →</span></a>` : '';
+  }
+  const pick = (attr, x) => `<button type="button" class="pick" data-${attr}="${x.id}" aria-pressed="false"><b>${esc(x.title)}</b><span>${esc(x.text)}</span></button>`;
+
+  pages.builder = () => ({
+    title: 'Deal builder', nav: 'builder',
+    html: `<h1>Deal builder</h1>
+      <p class="lede">Start from what needs financing, or from an instrument. Each blueprint shows the steps of the process, how big the financing can be, the key risks, and the covenants and protections a banker can propose.</p>
+      <div class="meta"><span class="chip">${plural(B.blueprints.length, 'blueprint')}</span><span class="chip">${plural(B.needs.length, 'financing need')}</span><span class="chip">${plural(B.risks.length, 'risk')}</span><span class="chip">Teaching models</span></div>
+      <section class="section"><h2>1. What needs financing?</h2><div class="picks" id="needs">${B.needs.map((n) => pick('need', n)).join('')}</div><div id="need-out" aria-live="polite"></div></section>
+      <section class="section"><h2>2. Or start from an instrument</h2><div class="cards">${B.blueprints.map((b) => blueprintCard(b)).join('')}</div></section>
+      <section class="section"><h2>3. What are you worried about?</h2><p class="prose" style="margin-top:0">Pick a risk to see the protections a banker can propose against it.</p><div class="picks" id="risks">${B.risks.map((r) => pick('risk', r)).join('')}</div><div id="risk-out" aria-live="polite"></div></section>
+      <p class="note section">Teaching models with invented numbers; levels describe general market practice and every deal is negotiated. Educational, not investment advice.</p>`,
+    after() {
+      const wire = (boxId, attr, list, outId, render) => {
+        const box = document.getElementById(boxId), out = document.getElementById(outId);
+        const show = (id) => {
+          box.querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === id)));
+          out.innerHTML = render(list.find((x) => x.id === id));
+        };
+        box.addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b) show(b.dataset[attr]); });
+        show(list[0].id);
+      };
+      wire('needs', 'need', B.needs, 'need-out', (n) => `<h3 class="pick-h">Options for “${esc(n.title.toLowerCase())}”</h3><div class="cards">${n.options.map(([id, why]) => optionCard(id, why)).join('')}</div>`);
+      wire('risks', 'risk', B.risks, 'risk-out', (r) => `<h3 class="pick-h">Protections against “${esc(r.title.toLowerCase())}”</h3>` + stackTable(['Protection', 'How it helps'], r.protections.map(([id, how]) => [termLink(id, null, true), inline(how)])));
+    },
+  });
+
+  pages.blueprint = (id) => {
+    const b = BP[id];
+    if (!b) return null;
+    const main = TERM[b.term];
+    const others = B.blueprints.filter((x) => x.id !== id).sort((x, y) => (y.family === b.family) - (x.family === b.family)).slice(0, 3);
+    return {
+      title: b.name, nav: 'builder',
+      html: `<div class="crumbs"><a href="#/builder">Deal builder</a> / Blueprint</div>
+        <h1 style="max-width:24ch">${esc(b.name)}</h1>
+        <div class="meta"><span class="chip">Blueprint</span><span class="chip">${esc(b.family)}</span>${main ? `<a class="chip ink" href="#/term/${main.id}">Term card: ${esc(main.term)}</a>` : ''}<span class="chip">Teaching model</span></div>
+        <p class="def">${inline(b.short)}</p>
+        <p class="prose" style="margin-top:-8px"><b>Who borrows:</b> ${inline(b.borrower)}</p>
+        <div class="glance">${b.glance.map(([k, v]) => `<div><span class="k">${esc(k)}</span><span>${inline(v)}</span></div>`).join('')}</div>
+        <section class="section"><h2>1. The process, step by step</h2><div class="panel" id="bp-steps"></div></section>
+        <section class="section"><h2>2. How big can it be?</h2><div class="prose"><p>${inline(b.sizing.intro)}</p></div><div class="panel" id="bp-size">${b.sizing.caption ? `<p class="note mono" style="margin:0 0 12px">${inline(b.sizing.caption)}</p>` : ''}</div><p class="note">Teaching example with invented numbers.</p></section>
+        <section class="section"><h2>3. Key risks and the protections to propose</h2>${stackTable(['Risk', 'What can go wrong', 'Protections to propose'], b.risks.map((r) => [esc(r[0]), inline(r[1]), inline(r[2])]))}</section>
+        <section class="section"><h2>4. The covenant and protection package</h2>${stackTable(['Covenant or protection', 'Typical level'], b.package.map((r) => [inline(r[0]), inline(r[1])]))}<p class="note">Typical levels are illustrative; every deal is negotiated. Each linked item has its own page with a "Proposing it" section.</p></section>
+        <section class="section lens"><h2>5. What lenders and investors look for</h2><div class="prose">${list(b.lookFor)}</div><h3>What to model and show them</h3><div class="prose">${list(b.show)}</div></section>
+        <section class="section"><h2>Key words</h2><div class="meta">${b.keywords.filter((k) => TERM[k]).map((k) => `<a class="chip ink" href="#/term/${k}">${esc(TERM[k].term)}</a>`).join('')}</div></section>
+        <section class="section"><h2>Other blueprints</h2><div class="cards">${others.map((x) => blueprintCard(x)).join('')}</div></section>
+        <p class="note section">Teaching model with invented numbers; it simplifies real transactions. Educational, not investment advice.</p>`,
+      after() {
+        K.flow(document.getElementById('bp-steps'), { steps: b.steps, rich: rich });
+        renderSpec(document.getElementById('bp-size'), Object.assign({ kind: 'calc' }, b.sizing));
+      },
+    };
+  };
+
   pages.notFound = () => ({
     title: 'Not found', nav: '',
     html: `<h1>Page not found</h1><p class="lede">That page doesn't exist (yet). Try the <a href="#/dictionary">dictionary</a> or the <a href="#/chapters">chapters</a>.</p>`,
@@ -455,6 +532,7 @@
     else if (kind === 'explainer') page = pages.explainer(id);
     else if (kind === 'dictionary') page = pages.dictionary();
     else if (kind === 'about') page = pages.about();
+    else if (kind === 'builder') page = id ? pages.blueprint(id) : pages.builder();
     else if (kind === 'kit') page = pages.kit();
     if (!page) page = pages.notFound();
 
@@ -476,6 +554,7 @@
   const INDEX = [];
   L.terms.forEach((t) => INDEX.push({ type: 'Term', rank: 0, title: t.term, sub: t.short, href: '#/term/' + t.id, keys: [t.term].concat(t.aliases || []).map(norm), text: norm(t.short) }));
   L.explainers.forEach((e) => INDEX.push({ type: 'Explainer', rank: 1, title: e.title, sub: e.short, href: '#/explainer/' + e.id, keys: [norm(e.title)], text: norm([e.short, e.lede].concat(e.terms || []).join(' ')) }));
+  B.blueprints.forEach((b) => INDEX.push({ type: 'Blueprint', rank: 1, title: b.name, sub: b.short, href: '#/builder/' + b.id, keys: [norm(b.name)], text: norm(b.short + ' ' + b.family) }));
   L.chapters.forEach((c) => INDEX.push({ type: 'Chapter', rank: 2, title: c.title, sub: c.intro, href: '#/chapter/' + c.id, keys: [norm(c.title)], text: norm(c.covers.join(' ') + ' ' + c.intro) }));
   const seen = new Set(INDEX.flatMap((i) => i.keys));
   L.chapters.forEach((c) => c.covers.forEach((topic) => {
