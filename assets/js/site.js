@@ -80,7 +80,7 @@
           <p class="eyebrow">Free · visual · for learners</p>
           <h1>Banking and finance, explained with pictures you can move.</h1>
           <p class="lede">A dictionary of the words, numbers and processes used in banking. Every entry has a plain definition, a worked example with real numbers, and a small interactive picture.</p>
-          <div class="meta"><span class="chip">${plural(L.terms.length, 'term')}</span><span class="chip">${plural(L.explainers.length, 'explainer')}</span><span class="chip">${L.chapters.length} chapters</span><span class="chip">Draft</span></div>
+          <div class="meta"><span class="chip">${plural(L.terms.length, 'term')}</span><span class="chip">${plural(L.explainers.length, 'explainer')}</span><span class="chip">${L.chapters.length} chapters</span></div>
         </section>
         <section class="section"><h2>Start here</h2><div class="cards">${start}</div></section>
         <section class="section"><h2>The library</h2>${mapHtml()}</section>
@@ -90,7 +90,7 @@
 
   pages.chapters = () => ({
     title: 'Chapters', nav: 'chapters',
-    html: `<h1>Chapters</h1><p class="lede">${L.chapters.length} chapters in five parts, from the basics of money and time to the history of financial crises. Chapters marked "planned" are coming in later stages.</p>
+    html: `<h1>Chapters</h1><p class="lede">${L.chapters.length} chapters in five parts, from the basics of money and time to the history of financial crises.</p>
       <div class="section">${mapHtml()}</div>`,
   });
 
@@ -111,7 +111,7 @@
       html: `<div class="crumbs"><a href="#/chapters">Chapters</a> / Part ${c.part}: ${esc(PART[c.part].title)}</div>
         <h1>${esc(c.title)}</h1>
         <p class="lede">${esc(c.intro)}</p>
-        <div class="meta"><span class="chip">Chapter ${c.n}</span><span class="chip${ts.length + es.length ? ' ink' : ''}">${ts.length + es.length ? 'Written (draft)' : 'Planned'}</span><span class="chip">${plural(ts.length + es.length, 'entry', 'entries')} ready</span></div>
+        <div class="meta"><span class="chip">Chapter ${c.n}</span><span class="chip${ts.length + es.length ? ' ink' : ''}">${ts.length + es.length ? 'Written' : 'Planned'}</span><span class="chip">${plural(ts.length + es.length, 'entry', 'entries')} ready</span></div>
         <section class="section"><h2>In this chapter</h2>${content}</section>
         <section class="section"><h2>What it will cover</h2><p class="note" style="margin:0 0 12px">Dark chips are written; click one to open it. Light chips are planned.</p><div class="meta" style="margin:0">${covers}</div></section>
         <section class="section"><h2>Flagship interactive</h2><div class="callout"><span class="k">${es.length ? 'Ready' : 'Planned'}</span>${esc(c.flagship)}${es.length ? `<p><a href="#/explainer/${es[0].id}">Open ${esc(es[0].title)} →</a></p>` : ''}</div></section>
@@ -340,7 +340,7 @@
           <li>Nothing here is investment, legal or tax advice.</li>
         </ul>
         <h2 style="margin-top:32px">Status</h2>
-        <p>This is a draft, not yet published.</p>
+        <p>The Spread is new and still growing: entries and tools are added and re-checked regularly.</p>
       </div>`,
   });
 
